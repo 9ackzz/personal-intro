@@ -311,8 +311,7 @@ body.lb-open{overflow:hidden}
 .wk-stage::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(244,240,233,.07) 1px,transparent 1px);background-size:18px 18px;pointer-events:none}
 .wk-frame{position:relative;z-index:1;flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
 .wk-phone{height:100%;max-height:680px;aspect-ratio:.468;flex:none;padding:8px;border-radius:42px;background:#080706;box-shadow:0 0 0 1.5px rgba(244,240,233,.2),0 34px 60px -22px rgba(0,0,0,.9);display:flex}
-.wk-screen{width:100%;height:100%;border-radius:34px;overflow-y:auto;overflow-x:hidden;background:#fff;overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none;position:relative;outline:none}
-.wk-screen::-webkit-scrollbar{display:none;width:0;height:0}
+.wk-screen{width:100%;height:100%;border-radius:34px;overflow:hidden;background:#fff;position:relative;outline:none}
 .wk-screen:focus-visible{box-shadow:inset 0 0 0 2px var(--accent-2)}
 .wk-screen img{display:block;width:100%;height:auto}
 .wk-phone{cursor:zoom-in}
@@ -321,9 +320,7 @@ body.lb-open{overflow:hidden}
 .wk-phone.is-doc .wk-screen img{width:auto;max-width:100%;max-height:100%;border-radius:12px;background:#fff;box-shadow:0 28px 60px -24px rgba(0,0,0,.85),0 0 0 1px rgba(244,240,233,.16)}
 .wk-zoom{position:absolute;inset:0;z-index:6;background:rgba(10,9,8,.96);opacity:0;visibility:hidden;transition:opacity .26s ease,visibility 0s linear .26s;display:flex;flex-direction:column}
 .wk-zoom.open{opacity:1;visibility:visible;transition:opacity .26s ease,visibility 0s}
-.wk-zoom-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:62px 20px 70px;display:flex;justify-content:center;align-items:flex-start;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(244,240,233,.3) transparent}
-.wk-zoom-scroll::-webkit-scrollbar{width:6px}
-.wk-zoom-scroll::-webkit-scrollbar-thumb{background:rgba(244,240,233,.28);border-radius:99px}
+.wk-zoom-scroll{flex:1;min-height:0;overflow:hidden;padding:62px 20px 70px;display:flex;justify-content:center;align-items:flex-start;overscroll-behavior:contain}
 .wk-zoom-scroll img{display:block;width:min(720px,94vw);height:auto;flex:none;border-radius:14px;background:#fff;box-shadow:0 34px 80px -26px rgba(0,0,0,.85)}
 .wk-zoom.is-doc .wk-zoom-scroll img{width:min(600px,92vw)}
 .wk-zoom-close{position:absolute;top:16px;right:18px;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid rgba(244,240,233,.32);background:rgba(19,18,16,.65);color:var(--cream);cursor:pointer;display:grid;place-items:center;transition:background .25s ease,transform .25s var(--ease)}
@@ -332,9 +329,8 @@ body.lb-open{overflow:hidden}
 .wk-zoom-cap{position:absolute;left:0;right:0;bottom:0;margin:0;padding:14px 20px 14px;text-align:center;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;line-height:1.7;color:rgba(244,240,233,.62);background:linear-gradient(transparent,rgba(10,9,8,.9) 60%);pointer-events:none}
 .wk-hint{position:relative;z-index:1;margin:0;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;line-height:1.4;color:rgba(244,240,233,.5);text-align:center}
 .wk-side{display:flex;flex-direction:column;gap:16px;min-height:0}
-.wk-list{flex:0 1 auto;min-height:0;overflow-y:auto;display:grid;gap:6px;padding-right:4px;align-content:start;scrollbar-width:thin;scrollbar-color:rgba(19,18,16,.2) transparent}
-.wk-list::-webkit-scrollbar{width:4px}
-.wk-list::-webkit-scrollbar-thumb{background:rgba(19,18,16,.18);border-radius:99px}
+.wk-list{flex:0 1 auto;min-height:0;overflow-y:auto;display:grid;gap:6px;padding-right:0;align-content:start;scrollbar-width:none;-ms-overflow-style:none}
+.wk-list::-webkit-scrollbar{display:none;width:0;height:0}
 .wk-item{display:grid;grid-template-columns:28px minmax(0,1fr) 14px;align-items:center;gap:10px;width:100%;padding:9px 12px;border:1px solid transparent;border-radius:13px;background:rgba(255,255,255,.4);color:var(--ink);text-align:left;font:inherit;cursor:pointer;transition:background .22s ease,color .22s ease,transform .25s var(--ease),border-color .22s}
 .wk-item:hover{background:rgba(255,255,255,.85);border-color:rgba(19,18,16,.1)}
 .wk-item.is-active{background:var(--ink);color:var(--cream);border-color:var(--ink)}
@@ -1132,7 +1128,7 @@ body.lb-open{overflow:hidden}
       <div class="wk-stage" id="wkStage">
         <div class="wk-frame">
           <div class="wk-phone" id="wkPhone" role="button" tabindex="-1" aria-label="点击放大查看当前页面截图">
-            <div class="wk-screen" id="wkScreen" tabindex="0" aria-label="页面截图，可上下滚动查看整页">
+            <div class="wk-screen" id="wkScreen" tabindex="0" aria-label="页面截图，滚轮或拖动可上下浏览，点击放大查看整页">
               <img id="wkShot" alt="" decoding="async">
             </div>
           </div>
@@ -1543,6 +1539,42 @@ window.__RESUME_PDF__ = { name: "赵志-产品经理.pdf", b64: "JVBERi0xLjcKJYG
     };
     var wkLastFocus = null, wkKey = 'rx', wkIdx = 0;
 
+    /* 无滚动条滚动：容器 overflow:hidden，用 transform 位移图片（滚轮 + 单指拖动），
+       彻底避免各内核下原生滚动条/滚动条占位造成的右侧空白 */
+    function wkScroller(viewport, img, extra){
+      var off = 0;
+      function maxOff(){ return Math.max(0, img.offsetHeight - viewport.clientHeight + (extra || 0)); }
+      function apply(){ img.style.transform = off > 0 ? 'translate3d(0,' + (-off) + 'px,0)' : ''; }
+      function set(v){ off = Math.max(0, Math.min(maxOff(), v)); apply(); }
+      viewport.addEventListener('wheel', function(e){
+        if (maxOff() <= 0) return;
+        e.preventDefault();
+        var d = e.deltaY;
+        if (e.deltaMode === 1) d *= 18; else if (e.deltaMode === 2) d *= viewport.clientHeight;
+        set(off + d);
+      }, { passive: false });
+      var ty = null, tOff = 0;
+      viewport.addEventListener('touchstart', function(e){
+        if (e.touches.length === 1 && maxOff() > 0){ ty = e.touches[0].clientY; tOff = off; } else { ty = null; }
+      }, { passive: true });
+      viewport.addEventListener('touchmove', function(e){
+        if (ty === null || e.touches.length !== 1) return;
+        if (maxOff() <= 0){ ty = null; return; }
+        if (e.cancelable) e.preventDefault();
+        set(tOff + (ty - e.touches[0].clientY));
+      }, { passive: false });
+      function end(){ ty = null; }
+      viewport.addEventListener('touchend', end, { passive: true });
+      viewport.addEventListener('touchcancel', end, { passive: true });
+      return {
+        reset: function(){ off = 0; apply(); },
+        clamp: function(){ set(off); }
+      };
+    }
+    var wkPhoneScroll = wkScroller(wkEls.screen, wkEls.shot, 0);
+    var wkZoomScroll = wkScroller(wkEls.zoomScroll, wkEls.zoomImg, 56);
+    window.addEventListener('resize', function(){ wkPhoneScroll.clamp(); wkZoomScroll.clamp(); });
+
     function wkPad(n){ return (n < 10 ? '0' : '') + n; }
 
     function renderWkList(){
@@ -1582,13 +1614,13 @@ window.__RESUME_PDF__ = { name: "赵志-产品经理.pdf", b64: "JVBERi0xLjcKJYG
       wkEls.shot.height = it.h;
       wkEls.screen.classList.toggle('is-doc', !!it.doc);
       wkEls.phone.classList.toggle('is-doc', !!it.doc);
-      wkEls.screen.scrollTop = 0;
+      wkPhoneScroll.reset();
       wkEls.hint.textContent = it.doc ? '订单 PRD 目录节选 · 点击放大' : '点击图片放大 · 上下滚动看整页';
       if (wkEls.zoom.classList.contains('open')){
         wkEls.zoomImg.src = it.uri;
         wkEls.zoomImg.alt = proj.title + ' · ' + it.title + ' 页面截图大图';
         wkEls.zoom.classList.toggle('is-doc', !!it.doc);
-        wkEls.zoomScroll.scrollTop = 0;
+        wkZoomScroll.reset();
         wkEls.zoomCap.textContent = wkPad(i + 1) + ' / ' + wkPad(items.length) + ' · ' + it.title + ' · 上下滚动查看整页';
       }
       wkEls.biz.textContent = it.biz;
@@ -1668,7 +1700,7 @@ window.__RESUME_PDF__ = { name: "赵志-产品经理.pdf", b64: "JVBERi0xLjcKJYG
       wkEls.zoomImg.src = it.uri;
       wkEls.zoomImg.alt = proj.title + ' · ' + it.title + ' 页面截图大图';
       wkEls.zoom.classList.toggle('is-doc', !!it.doc);
-      wkEls.zoomScroll.scrollTop = 0;
+      wkZoomScroll.reset();
       wkEls.zoomCap.textContent = wkPad(wkIdx + 1) + ' / ' + wkPad(proj.items.length) + ' · ' + it.title + ' · 上下滚动查看整页';
       wkEls.zoom.classList.add('open');
       wkEls.zoom.setAttribute('aria-hidden', 'false');
