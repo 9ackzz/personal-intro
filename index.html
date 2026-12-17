@@ -247,8 +247,8 @@ html.js [data-reveal].is-in{opacity:1;transform:none}
 .p-foot .tag{border-color:var(--cream-line);color:var(--cream-mut);background:rgba(244,240,233,.035)}
 
 /* education */
-.edu-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:20px;align-items:stretch}
-.edu-card,.honor-card{border:1px solid var(--line);border-radius:22px;padding:clamp(24px,3vw,38px);background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.15))}
+.edu-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:22px;align-items:stretch}
+.edu-card{border:1px solid var(--line);border-radius:22px;padding:clamp(24px,3vw,38px);background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.15))}
 .edu-item{padding:26px 0;border-bottom:1px solid var(--line)}
 .edu-item:first-child{padding-top:0}
 .edu-item:last-child{padding-bottom:0;border-bottom:0}
@@ -256,19 +256,25 @@ html.js [data-reveal].is-in{opacity:1;transform:none}
 .edu-card h3{font-family:var(--serif);font-weight:700;font-size:clamp(21px,2vw,25px);letter-spacing:.02em;line-height:1.45;margin:10px 0 6px}
 .edu-major{font-size:15px;color:#3a3630}
 .edu-note{display:inline-block;margin-top:12px;font-size:12px;letter-spacing:.03em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:rgba(255,255,255,.4)}
+.edu-honors{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px dashed var(--line);display:grid;gap:9px}
+.edu-honors li{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding-left:20px;font-size:14px;line-height:1.65;color:#2f2c27}
+.edu-honors li::before{content:"";position:absolute;left:2px;top:.66em;width:7px;height:7px;background:var(--accent);transform:rotate(45deg)}
+.edu-honor-award{font-size:12.5px;letter-spacing:.02em;color:var(--accent)}
 .edu-side{display:grid;gap:20px}
-.cert-card{position:relative;background:var(--ink);color:var(--cream);border-radius:22px;padding:30px 32px;overflow:hidden}
+.cert-card{position:relative;display:flex;flex-direction:column;background:var(--ink);color:var(--cream);border-radius:22px;padding:clamp(28px,2.8vw,38px) clamp(26px,2.6vw,34px);overflow:hidden}
 .cert-card::before{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(217,120,69,.5),transparent 68%)}
-.cert-big{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(46px,5vw,64px);line-height:1;letter-spacing:.02em;color:var(--cream);position:relative}
+.cert-big{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(50px,5.4vw,72px);line-height:1;letter-spacing:.02em;color:var(--cream);position:relative}
 .cert-big span{color:var(--accent-2)}
-.cert-card h3{font-family:var(--serif);font-weight:700;font-size:20px;letter-spacing:.04em;margin:16px 0 6px;position:relative}
+.cert-seal{position:relative;width:132px;height:132px;margin:auto;flex:none}
+.cert-seal svg{display:block;width:100%;height:100%}
+.cert-seal-rotor{transform-box:view-box;transform-origin:70px 70px;animation:spin 48s linear infinite}
+.cert-seal text{font-family:var(--mono);font-size:8.2px;letter-spacing:1.5px;fill:rgba(244,240,233,.62)}
+.cert-seal .seal-ring{fill:none;stroke:rgba(244,240,233,.18);stroke-width:1}
+.cert-seal .seal-ring-inner{fill:none;stroke:rgba(244,240,233,.24);stroke-width:1;stroke-dasharray:1.5 4}
+.cert-seal .seal-core{fill:var(--accent-2)}
+.cert-foot{position:relative}
+.cert-card h3{font-family:var(--serif);font-weight:700;font-size:20px;letter-spacing:.04em;margin:0 0 8px;position:relative}
 .cert-card p{margin:0;font-size:13.5px;line-height:1.8;color:var(--cream-mut);position:relative}
-.honor-card h3{font-family:var(--serif);font-weight:700;font-size:20px;letter-spacing:.04em;margin:0 0 16px}
-.honor-list{list-style:none;margin:0;padding:0}
-.honor-list li{position:relative;padding:11px 0 11px 22px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.7;color:#2f2c27}
-.honor-list li:last-child{border-bottom:1px solid var(--line)}
-.honor-list li::before{content:"";position:absolute;left:2px;top:1.28em;width:7px;height:7px;background:var(--accent);transform:rotate(45deg)}
-.honor-list small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
 
 /* contact */
 .contact{position:relative;background:var(--accent);color:var(--cream);padding:clamp(72px,7vw,104px) 0 clamp(64px,7vw,96px);overflow:hidden}
@@ -330,6 +336,8 @@ html.js [data-reveal].is-in{opacity:1;transform:none}
   .only-desktop{display:none}
   .only-mobile{display:inline}
   .edu-grid{grid-template-columns:1fr}
+  .cert-seal{display:none}
+  .cert-card h3{margin-top:16px}
 }
 @media (max-width: 720px){
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -393,8 +401,9 @@ html.js [data-reveal].is-in{opacity:1;transform:none}
   .exp-list li{font-size:14px;line-height:1.8}
   .edu-card h3{font-size:18px}
   .edu-major{font-size:13.5px}
-  .honor-card h3{font-size:17px}
-  .honor-list li{font-size:13.5px;line-height:1.65}
+  .edu-honors{margin-top:12px;padding-top:10px;gap:6px}
+  .edu-honors li{font-size:13.5px;flex-direction:column;gap:1px;padding-left:18px}
+  .edu-honor-award{font-size:12px}
   .contact-title{font-size:30px;line-height:1.28;margin:14px 0 16px}
   .contact-sub{font-size:14.5px;line-height:1.8;margin-bottom:28px}
   /* 手机端模块间距收紧，避免整屏空白 */
@@ -861,27 +870,39 @@ html.js [data-reveal].is-in{opacity:1;transform:none}
           <h3>沈阳师范大学</h3>
           <div class="edu-major">本科 · 计算机科学与技术</div>
           <span class="edu-note">统招全日制专升本</span>
+          <ul class="edu-honors" aria-label="在校荣誉与竞赛">
+            <li><span class="edu-honor-name">博创杯全国嵌入式设计大赛</span><span class="edu-honor-award">东北赛区特等奖 · 国赛二等奖</span></li>
+            <li><span class="edu-honor-name">校学习优秀奖学金</span><span class="edu-honor-award">一等奖</span></li>
+          </ul>
         </div>
         <div class="edu-item">
           <div class="edu-period">2014 — 2017</div>
           <h3>大连东软信息学院</h3>
           <div class="edu-major">大专 · 嵌入式系统工程</div>
+          <ul class="edu-honors" aria-label="在校荣誉与竞赛">
+            <li><span class="edu-honor-name">飞思卡尔智能车大赛</span><span class="edu-honor-award">校赛二等奖</span></li>
+          </ul>
         </div>
       </div>
 
       <div class="edu-side">
         <div class="cert-card" data-reveal style="--d:80ms">
           <div class="cert-big">PMP<span>.</span></div>
-          <h3>项目管理专业人士认证</h3>
-          <p>Project Management Professional · 产品与项目经理双角色，统筹过 4 个月封闭开发与多方外部系统集成。</p>
-        </div>
-        <div class="honor-card" data-reveal style="--d:140ms">
-          <h3>荣誉与竞赛</h3>
-          <ul class="honor-list">
-            <li>博创杯全国嵌入式设计大赛<small>东北赛区特等奖 · 国赛二等奖</small></li>
-            <li>校学习优秀奖学金<small>一等奖</small></li>
-            <li>飞思卡尔智能车大赛<small>校赛二等奖</small></li>
-          </ul>
+          <div class="cert-seal" aria-hidden="true">
+            <svg viewBox="0 0 140 140" focusable="false">
+              <circle class="seal-ring" cx="70" cy="70" r="68"/>
+              <circle class="seal-ring-inner" cx="70" cy="70" r="45"/>
+              <g class="cert-seal-rotor">
+                <path id="certSealPath" d="M70,70 m-56,0 a56,56 0 1,1 112,0 a56,56 0 1,1 -112,0" fill="none"/>
+                <text><textPath href="#certSealPath" startOffset="0">PROJECT MANAGEMENT PROFESSIONAL · PMP · CERTIFIED · </textPath></text>
+              </g>
+              <rect class="seal-core" x="65.5" y="65.5" width="9" height="9" transform="rotate(45 70 70)"/>
+            </svg>
+          </div>
+          <div class="cert-foot">
+            <h3>项目管理专业人士认证</h3>
+            <p>Project Management Professional · 产品与项目经理双角色，统筹过 4 个月封闭开发与多方外部系统集成。</p>
+          </div>
         </div>
       </div>
     </div>
