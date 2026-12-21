@@ -548,6 +548,10 @@ body.lb-open{overflow:hidden}
   .kpi:nth-child(n+3){border-top:1px solid var(--cream-line)}
   .contact-grid{grid-template-columns:1fr}
   .c-val{font-size:17px}
+  /* 移动端：期望岗位 + 期望城市 合并成一张卡片（两行 + 内缩分隔线），避免两个无按钮的空格子 */
+  .c-item.c-intent-role{border-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0;padding-bottom:13px;margin-bottom:-16px}
+  .c-item.c-intent-city{border-top:0;border-top-left-radius:0;border-top-right-radius:0;padding-top:13px;position:relative}
+  .c-item.c-intent-city::before{content:"";position:absolute;left:24px;right:24px;top:0;height:1px;background:rgba(244,240,233,.2)}
   .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px;width:100%}
   .scroll-cue{display:none}
   /* 手机端首屏：压缩留白，让个人介绍、核心优势、关键数据同屏可见 */
@@ -1131,13 +1135,13 @@ body.lb-open{overflow:hidden}
     </div>
 
     <div class="contact-grid" data-reveal style="--d:80ms">
-      <div class="c-item">
+      <div class="c-item c-intent-role">
         <div>
           <span class="c-label">ROLE · 期望岗位</span>
           <span class="c-val">产品经理</span>
         </div>
       </div>
-      <div class="c-item">
+      <div class="c-item c-intent-city">
         <div>
           <span class="c-label">CITY · 期望城市（可接受城市）</span>
           <span class="c-val">上海 · 北京 · 杭州</span>
