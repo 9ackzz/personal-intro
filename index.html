@@ -488,6 +488,7 @@ body.lb-open{overflow:hidden}
 .contact-title{font-family:var(--serif);font-weight:700;font-size:clamp(40px,6.2vw,82px);line-height:1.18;letter-spacing:.03em;margin:20px 0 22px}
 .contact-sub{max-width:560px;margin:0 0 40px;font-size:16.5px;line-height:1.9;color:rgba(244,240,233,.88)}
 .contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:800px}
+.c-intent-pair{display:contents}
 .c-item{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid rgba(244,240,233,.3);border-radius:18px;padding:18px 20px 18px 24px;background:rgba(19,18,16,.1);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .3s ease,transform .35s var(--ease),border-color .3s}
 .c-item:hover{background:rgba(19,18,16,.2);transform:translateY(-2px);border-color:rgba(244,240,233,.5)}
 .c-label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:rgba(244,240,233,.7);margin-bottom:5px}
@@ -548,10 +549,14 @@ body.lb-open{overflow:hidden}
   .kpi:nth-child(n+3){border-top:1px solid var(--cream-line)}
   .contact-grid{grid-template-columns:1fr}
   .c-val{font-size:17px}
-  /* 移动端：期望岗位 + 期望城市 合并成一张卡片（两行 + 内缩分隔线），避免两个无按钮的空格子 */
-  .c-item.c-intent-role{border-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0;padding-bottom:13px;margin-bottom:-16px}
-  .c-item.c-intent-city{border-top:0;border-top-left-radius:0;border-top-right-radius:0;padding-top:13px;position:relative}
-  .c-item.c-intent-city::before{content:"";position:absolute;left:24px;right:24px;top:0;height:1px;background:rgba(244,240,233,.2)}
+  /* 移动端：期望岗位 | 期望城市 合并为一张两列卡片（中间竖线分隔），横向填满卡片避免右侧留白 */
+  .c-intent-pair{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:stretch;border:1px solid rgba(244,240,233,.3);border-radius:18px;padding:15px 16px;background:rgba(19,18,16,.1);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .c-intent-pair .c-item{border:0;border-radius:0;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;gap:0;align-items:flex-start}
+  .c-intent-pair .c-item:hover{background:none;border-color:transparent;transform:none}
+  .c-intent-pair .c-intent-city{border-left:1px solid rgba(244,240,233,.22);margin-left:14px;padding-left:14px}
+  .c-intent-pair .c-label{font-size:9.5px;letter-spacing:.1em;margin-bottom:4px}
+  .c-intent-pair .c-label-sub{display:none}
+  .c-intent-pair .c-val{font-size:15px;letter-spacing:.02em}
   .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px;width:100%}
   .scroll-cue{display:none}
   /* 手机端首屏：压缩留白，让个人介绍、核心优势、关键数据同屏可见 */
@@ -616,6 +621,10 @@ body.lb-open{overflow:hidden}
   .projects{padding:34px 0}
   .contact{padding:36px 0 32px}
   .sec-head{margin-bottom:22px}
+}
+@media (min-width: 561px) and (max-width: 720px){
+  /* 平板/大屏手机：合并卡片两列等分，城市从卡片中线起排，避免右侧大片留白 */
+  .c-intent-pair{grid-template-columns:1fr 1fr}
 }
 @media (max-width: 560px){
   .nav-cta{display:none}
@@ -1135,16 +1144,18 @@ body.lb-open{overflow:hidden}
     </div>
 
     <div class="contact-grid" data-reveal style="--d:80ms">
-      <div class="c-item c-intent-role">
-        <div>
-          <span class="c-label">ROLE · 期望岗位</span>
-          <span class="c-val">产品经理</span>
+      <div class="c-intent-pair">
+        <div class="c-item c-intent-role">
+          <div>
+            <span class="c-label">ROLE · 期望岗位</span>
+            <span class="c-val">产品经理</span>
+          </div>
         </div>
-      </div>
-      <div class="c-item c-intent-city">
-        <div>
-          <span class="c-label">CITY · 期望城市（可接受城市）</span>
-          <span class="c-val">上海 · 北京 · 杭州</span>
+        <div class="c-item c-intent-city">
+          <div>
+            <span class="c-label">CITY · 期望城市<span class="c-label-sub">（可接受城市）</span></span>
+            <span class="c-val">上海 · 北京 · 杭州</span>
+          </div>
         </div>
       </div>
       <div class="c-item">
