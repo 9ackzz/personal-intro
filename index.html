@@ -550,10 +550,10 @@ body.lb-open{overflow:hidden}
   .contact-grid{grid-template-columns:1fr}
   .c-val{font-size:17px}
   /* 移动端：期望岗位 | 期望城市 合并为一张两列卡片（中间竖线分隔），横向填满卡片避免右侧留白 */
-  .c-intent-pair{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:stretch;border:1px solid rgba(244,240,233,.3);border-radius:18px;padding:15px 16px;background:rgba(19,18,16,.1);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .c-intent-pair{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:stretch;border:1px solid rgba(244,240,233,.3);border-radius:18px;padding:15px 20px 15px 24px;background:rgba(19,18,16,.1);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
   .c-intent-pair .c-item{border:0;border-radius:0;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;gap:0;align-items:flex-start}
   .c-intent-pair .c-item:hover{background:none;border-color:transparent;transform:none}
-  .c-intent-pair .c-intent-city{border-left:1px solid rgba(244,240,233,.22);margin-left:14px;padding-left:14px}
+  .c-intent-pair .c-intent-city{border-left:1px solid rgba(244,240,233,.22);margin-left:12px;padding-left:12px}
   .c-intent-pair .c-label{font-size:9.5px;letter-spacing:.1em;margin-bottom:4px}
   .c-intent-pair .c-label-sub{display:none}
   .c-intent-pair .c-val{font-size:15px;letter-spacing:.02em}
@@ -625,6 +625,10 @@ body.lb-open{overflow:hidden}
 @media (min-width: 561px) and (max-width: 720px){
   /* 平板/大屏手机：合并卡片两列等分，城市从卡片中线起排，避免右侧大片留白 */
   .c-intent-pair{grid-template-columns:1fr 1fr}
+}
+@media (max-width: 360px){
+  /* 超窄屏：合并卡片内容字号略收，保证城市一行不溢出 */
+  .c-intent-pair .c-val{font-size:14.5px;letter-spacing:0}
 }
 @media (max-width: 560px){
   .nav-cta{display:none}
