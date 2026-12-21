@@ -1369,7 +1369,7 @@ body.lb-open{overflow:hidden}
       <p class="wk-note">真实项目素材，敏感信息已脱敏处理</p>
       <div class="wk-nav">
         <button class="wk-btn" id="wkPrev" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>上一页</button>
-        <button class="wk-btn wk-btn-home" id="wkHome" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10.6 12 4l8 6.6V19a1.4 1.4 0 0 1-1.4 1.4h-4.2v-5.8H9.6v5.8H5.4A1.4 1.4 0 0 1 4 19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>返回首页</button>
+        <button class="wk-btn wk-btn-home" id="wkHome" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>关闭弹窗</button>
         <button class="wk-btn" id="wkNext" type="button">下一页<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
     </footer>
@@ -1933,9 +1933,7 @@ window.__RESUME_PDF__ = { name: "赵志-产品经理.pdf", b64: "JVBERi0xLjcKJYG
     wkEls.prev.addEventListener('click', function(){ showWk(wkIdx - 1); });
     wkEls.next.addEventListener('click', function(){ showWk(wkIdx + 1); });
     wkEls.home.addEventListener('click', function(){
-      closeWk(false);
-      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      closeWk();
     });
 
     function openZoom(){
