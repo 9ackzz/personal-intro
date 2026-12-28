@@ -44,3 +44,18 @@ python -m http.server 8080
 - 所有内容都在 `index.html` 中，改文字时注意保留锚点 `id` 和相关 `data-*` 属性
 - `assets/` 里是头像、原简历 PDF、PMP 证书（编号已打码）的备份；`assets/projects/` 是 12 张项目截图的压缩备份（JPEG，手机号已打码），页面本身已内联，不依赖这些文件
 - 项目实景的截图数据在 `index.html` 的 `window.__WORK_SHOTS__` 中，新增/替换截图时同步更新该对象即可；`backend: true` 的条目（处方流转第 6 项、健康商城第 8 项「后台模块与能力」）不显示图片，改为展示 `#workModal` 下对应 `data-proj`（`rx` / `mall`）的 `.wk-backend` 文字卡片总览
+
+
+## v0.6.6n1（实验版 · 审美调整）
+
+在 v0.6.6 基础上做的一版样式精修，改动集中在 `<style>` 末尾的「v0.6.6n1 审美调整」注释块内，可整块删除回滚。
+
+- 优势卡 / 教育卡：改为实底暖白 + 常驻极轻投影，静态时不再「贴」在页面底色上
+- 首屏个人介绍：桌面端启用 `text-wrap:balance`，消除末行只剩几个字的情况
+- 数字统一等宽（`tabular-nums`），避免不同数字宽度导致跳动
+- 工作经历：左列公司信息在桌面端随滚动跟随（sticky），要点前的短横线 hover 加长
+- 项目经历：左侧 tab 下方新增「能力关键词」卡填补空白；面板大号序号移到右下角，不再压住标题与标签
+- 联系我：水印「赵志」位置与浓度微调；页脚右侧改为 Handcrafted with AI Coding，并预留备案号占位（`#beianSlot`，默认隐藏）
+- 修复：`body` 与 `.projects` 的 `overflow:hidden` 会破坏 `position:sticky`，改用 `overflow:clip`（保留裁切、不创建滚动容器），项目 tab 与工作经历左列的跟随效果由此真正生效
+
+回滚方式：`git checkout v0.6.6 -- index.html` 后提交推送；或用工作区外的备份目录 `_backup/v0.6.6/`；备份分支 `backup/v0.6.6`。

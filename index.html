@@ -40,7 +40,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 12px);-webkit-text-size-adjust:100%}
-body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.7;color:var(--ink);background:var(--paper);overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.7;color:var(--ink);background:var(--paper);overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
 body.menu-open{overflow:hidden}
 ::selection{background:var(--accent);color:var(--cream)}
@@ -220,7 +220,7 @@ html.js [data-reveal].is-in{opacity:1;transform:none}
 .hl{font-style:normal;font-weight:600;color:var(--ink);border-bottom:1.5px solid rgba(176,74,37,.42);padding-bottom:1px;white-space:nowrap}
 
 /* projects (dark) */
-.projects{background:var(--ink);color:var(--cream);overflow:hidden;padding:clamp(56px,5.4vw,82px) 0}
+.projects{background:var(--ink);color:var(--cream);overflow:hidden;overflow:clip;padding:clamp(56px,5.4vw,82px) 0}
 .projects::before{content:"";position:absolute;right:-260px;top:-320px;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(217,120,69,.24),transparent 64%);pointer-events:none}
 .projects .sec-num{color:var(--accent-2)}
 .projects .sec-line{background:var(--cream-line)}
@@ -649,6 +649,30 @@ body.lb-open{overflow:hidden}
   .hero-name .ch i{transform:none}
   .mobile-menu{transition:none}
 }
+
+/* ===== v0.6.6n1 审美调整（实验版 · 整块删除即可回滚） ===== */
+/* 数字/时间统一等宽数字 */
+.stat-num,.kpi b,.exp-period,.edu-period,.ptab-meta,.ptab-idx,.card-idx,.sec-num,.chip,.panel-ghost{font-variant-numeric:tabular-nums}
+/* 首屏介绍：桌面端平衡断行，避免末行只剩几个字 */
+@media (min-width: 981px){.hero-lead{text-wrap:balance}}
+/* 优势卡 / 教育卡：更实的暖白底 + 常驻极轻投影，静态时不再「贴」在底色上 */
+.card,.edu-card{background:linear-gradient(180deg,#FFFDFA 0%,#FAF6EF 100%);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 22px 44px -36px rgba(19,18,16,.3)}
+.card:hover,.edu-card:hover{box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 30px 56px -32px rgba(19,18,16,.34)}
+/* 工作经历：左列公司信息随滚动跟随（桌面），要点标记 hover 加长 */
+@media (min-width: 981px){.exp-meta{position:sticky;top:calc(var(--nav-h) + 30px);align-self:start}}
+.exp-list li::before{transition:width .4s var(--ease),background .3s ease}
+.exp-list li:hover::before{width:16px;background:var(--accent-2)}
+/* 项目经历：左侧补「能力关键词」卡填补空白；面板大号序号移到右下角，不再压住标题与标签 */
+.ptabs-note{margin-top:14px;border:1px dashed rgba(244,240,233,.22);border-radius:16px;padding:16px 18px 17px}
+.ptabs-note-t{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--accent-2);margin-bottom:12px}
+.ptabs-note-tags{display:flex;flex-wrap:wrap;gap:7px}
+.ptabs-note-tags span{font-size:12px;letter-spacing:.02em;color:var(--cream-mut);border:1px solid var(--cream-line);border-radius:999px;padding:4px 11px;white-space:nowrap}
+@media (min-width: 981px){.panel-ghost{right:26px;top:auto;bottom:-30px;font-size:clamp(140px,15vw,200px);color:rgba(244,240,233,.045)}}
+/* 联系我：水印位置与浓度微调 */
+.contact-ghost{right:-18px;bottom:-110px;color:rgba(255,255,255,.085)}
+/* 页脚：备案号占位（备案通过后取消 hidden 并填入） */
+.footer-beian{color:var(--cream-mut)}
+.footer-beian a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(244,240,233,.25)}
 </style>
 </head>
 <body>
@@ -931,6 +955,10 @@ body.lb-open{overflow:hidden}
           <span class="ptab-name">母婴商城 · 封闭开发</span>
           <span class="ptab-meta">2019.12 — 2021.06</span>
         </button>
+        <div class="ptabs-note" aria-label="能力关键词">
+          <div class="ptabs-note-t">KEYWORDS · 能力关键词</div>
+          <div class="ptabs-note-tags"><span>交易履约</span><span>订单中台</span><span>规则引擎</span><span>支付路由</span><span>跨系统集成</span><span>AI Coding</span></div>
+        </div>
       </div>
 
       <div class="panel" id="projectPanel">
@@ -1212,7 +1240,8 @@ body.lb-open{overflow:hidden}
 <footer class="footer">
   <div class="wrap footer-inner">
     <span>© 2026 <b>赵志</b> · 产品经理 · 交易与履约方向</span>
-    <span>Handcrafted with HTML / CSS / JS — 无框架，无外部依赖</span>
+    <span>Handcrafted with AI Coding — HTML / CSS / JS，无框架，无外部依赖</span>
+    <span class="footer-beian" id="beianSlot" hidden></span>
   </div>
 </footer>
 
