@@ -838,6 +838,10 @@ body.lb-open{overflow:hidden}
 
 /* ⑥ 超窄屏：「AI Coding」被拆成两行，橙色高亮背景跨行断开。 */
 .hero-lead em{white-space:nowrap}
+
+/* ⑦ 首屏 eyebrow 文案加长后，320 下「交易/履约」会在词中间断开（履 / 约）。keep-all 后只在空格/斜杠处换行。 */
+.eyebrow{word-break:keep-all}
+.eyebrow .eb-dir{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -903,7 +907,7 @@ body.lb-open{overflow:hidden}
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-main">
-        <span class="eyebrow"><i aria-hidden="true"></i>开放新机会 · 产品经理 · 交易与履约方向</span>
+        <span class="eyebrow"><i aria-hidden="true"></i><span class="eb-text">开放新机会 · 产品经理 · <span class="eb-dir">电商/SaaS/交易/履约/中台</span></span></span>
 
         <h1 class="hero-name" aria-label="赵志">
           <span class="ch" aria-hidden="true"><i style="--ci:0">赵</i></span>
@@ -1161,7 +1165,7 @@ body.lb-open{overflow:hidden}
                 <p>独立负责整个项目：参与业务方向与决策链路的制定，主导从 0 到 1 搭建处方流转业务体系，完成前期方案设计、跨方协同推进与落地验收，让处方外配顺畅流转到院外药店。</p>
               </div>
             </div>
-            <div class="p-foot"><span class="tag">处方流转</span><span class="tag">互联网医院</span><span class="tag">支付路由</span><span class="tag">履约规则引擎</span></div>
+            <div class="p-foot"><span class="tag">处方流转</span><span class="tag">支付链路</span><span class="tag">履约规则引擎</span><span class="tag">新零售O2O</span></div>
             <div class="p-live">
               <button class="btn-live" type="button" data-work-open="rx" aria-haspopup="dialog" aria-controls="workModal">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.6" y="2.6" width="10.8" height="18.8" rx="2.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.3 18.1h3.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M9.2 6.6h5.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -1206,7 +1210,7 @@ body.lb-open{overflow:hidden}
                 <p>独立负责商城的整体重建：从前期方案计划、重建范围与节奏的制定，到中期的跨团队推进与问题协调，再到最终的上线落地与验收，全流程由我一个人主导完成。</p>
               </div>
             </div>
-            <div class="p-foot"><span class="tag">订单中心</span><span class="tag">履约链路</span><span class="tag">配置化促销</span><span class="tag">合伙人分销</span><span class="tag">数据埋点</span></div>
+            <div class="p-foot"><span class="tag">订单中心</span><span class="tag">履约链路</span><span class="tag">配置化促销</span><span class="tag">合伙人分销</span></div>
             <div class="p-live">
               <button class="btn-live" type="button" data-work-open="mall" aria-haspopup="dialog" aria-controls="workModal">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.6" y="2.6" width="10.8" height="18.8" rx="2.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.3 18.1h3.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M9.2 6.6h5.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -1247,7 +1251,7 @@ body.lb-open{overflow:hidden}
                 <p>持续跟进研发进度，识别并规避开发风险，保障项目按期上线；上线后培训业务 BD 团队，下沉市场一线收集产品优化点。</p>
               </div>
             </div>
-            <div class="p-foot"><span class="tag">供应链金融</span><span class="tag">订单融资</span><span class="tag">银行进件</span><span class="tag">电子签约</span><span class="tag">聚合支付</span></div>
+            <div class="p-foot"><span class="tag">供应链金融</span><span class="tag">订单融资</span><span class="tag">电子签约</span><span class="tag">聚合支付</span></div>
           </div>
         </article>
 
@@ -1281,7 +1285,7 @@ body.lb-open{overflow:hidden}
                 <p>设计分销裂变体系，支持商户拉新与用户增长；优化促销活动、营销活动及电商物流配送模块。上线后拉回近 300+ 家门店、100+ 商户，也为在线的 100+ 商户打了一支「稳定剂」。</p>
               </div>
             </div>
-            <div class="p-foot"><span class="tag">小程序重构</span><span class="tag">封闭开发</span><span class="tag">分销裂变</span><span class="tag">项目管理</span><span class="tag">物流配送</span></div>
+            <div class="p-foot"><span class="tag">小程序重构</span><span class="tag">封闭开发</span><span class="tag">分销裂变</span><span class="tag">项目管理</span></div>
           </div>
         </article>
       </div>
@@ -1404,7 +1408,7 @@ body.lb-open{overflow:hidden}
 
 <footer class="footer">
   <div class="wrap footer-inner">
-    <span>© 2026 <b>赵志</b> · 产品经理 · 交易与履约方向</span>
+    <span>© 2026 <b>赵志</b> · 产品经理 · 电商/SaaS/交易/履约/中台</span>
     <span>Handcrafted with AI Coding — HTML / CSS / JS，无框架，无外部依赖</span>
     <span class="footer-beian" id="beianSlot" hidden></span>
   </div>
