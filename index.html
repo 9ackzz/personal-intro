@@ -757,6 +757,20 @@ body.lb-open{overflow:hidden}
   .p-chips{flex-wrap:wrap}
 }
 
+/* ===== v0.6.6n1 · 移动端教育模块留白收紧（实验版 · 整块删除即可回滚；PC 不受影响） ===== */
+@media (max-width: 720px){
+  /* 学历卡：卡片内边距、两段学历之间的间距、荣誉列表上下间距各收一档 */
+  .edu-card{padding:20px 16px 18px}
+  .edu-item{padding:16px 0}
+  .edu-card h3{margin:8px 0 5px}
+  .edu-note{margin-top:10px}
+  .edu-honors{margin-top:10px;padding-top:9px;gap:5px}
+  /* 学历卡与证书卡之间收紧 */
+  .edu-grid{gap:16px}
+  .cert-card{padding:22px 18px}
+  .cert-shot{width:190px;margin:14px auto 12px}
+}
+
 /* ===== v0.6.6n1 · 项目数字格收紧（实验版 · 整块删除即可回滚） ===== */
 /* 桌面端与平板：数字、标签字号与上下内边距各收一档，四个数据格不再占那么高
    （必须限定 min-width，否则 .kpi + .kpi 的 padding-left 会盖掉手机端 2×2 布局的奇偶格规则，导致错位） */
