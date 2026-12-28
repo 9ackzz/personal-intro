@@ -698,6 +698,64 @@ body.lb-open{overflow:hidden}
   /* 个人卡片副标题收一档，避免「8 年经验」被挤成两行 */
   .pc-role{font-size:12.5px;letter-spacing:.02em}
 }
+
+/* ===== v0.6.6n1 · 移动端留白收紧（实验版 · 整块删除即可回滚） ===== */
+@media (max-width: 720px){
+  /* 模块上下留白各收一档 */
+  .section{padding:26px 0}
+  .projects{padding:28px 0}
+  .contact{padding:30px 0 26px}
+  .sec-head{margin-bottom:18px}
+  .hero-grid{gap:24px}
+
+  /* 优势卡：序号与标题同行，去掉占满一行的序号横线；内边距与卡片间距收紧 */
+  .grid-2{gap:16px}
+  .card{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;padding:20px 16px 16px}
+  .card-top{flex:0 0 auto}
+  .card-top::after{display:none}
+  .card h3{flex:1 1 0;min-width:0;margin:0 0 10px}
+  .card p,.card .tags{flex:1 0 100%}
+  .tags{margin-top:14px}
+
+  /* 首屏个人卡片 */
+  .profile-card{padding:24px 22px 20px}
+
+  /* 工作经历 */
+  .exp{padding:26px 0}
+
+  /* 项目卡 */
+  .panel-item{padding:20px 16px 16px}
+  .panel-item + .panel-item{margin-top:16px}
+  .p-tagline{margin-bottom:16px}
+  .kpis{margin-bottom:18px}
+  .p-blocks{gap:14px}
+  .p-foot{margin-top:16px;padding-top:14px}
+  .p-live{margin-top:14px}
+
+  /* 教育与证书 */
+  .edu-card{padding:22px 18px}
+  .edu-item{padding:20px 0}
+  .cert-card{padding:24px 20px}
+
+  /* 联系我 */
+  .contact-sub{margin-bottom:24px}
+  .contact-grid{gap:14px}
+  .c-item{padding:16px 18px 16px 22px}
+  .c-actions{margin-top:24px}
+}
+
+/* ===== v0.6.6n1 · 移动端项目卡溢出修复（实验版 · 整块删除即可回滚） ===== */
+@media (max-width: 980px){
+  /* 修复：.proj 用 1fr（min-width:auto）时，顶部标签行 nowrap 撑破列宽，项目卡右侧被 .projects 的 overflow:clip 裁掉；
+     改用 minmax(0,1fr) 后卡片回到容器宽度内 */
+  .proj{grid-template-columns:minmax(0,1fr)}
+  .panel{min-width:0}
+}
+@media (max-width: 480px){
+  /* 卡片回到容器宽度后，顶部「项目编号 · 名称」与右侧标签同行放不下，改为编号一行、标签一行，避免被截断 */
+  .p-top{flex-wrap:wrap;row-gap:8px}
+  .p-chips{flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
