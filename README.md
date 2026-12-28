@@ -88,3 +88,4 @@ python -m http.server 8080
 - 桌面端：数字 `clamp(22px,2.5vw,33px)` → `clamp(20px,2vw,26px)`，标签 12→11.5px、上边距 8→5px，格子上下内边距 20→14px、列间 18→16px，`.kpis` 下边距 30→24px
 - 手机端（≤720px）：数字 20→17px，标签 11.5→11px、上边距 5→3px，格子上下内边距 14→10px，`.kpis` 下边距 18→14px
 - 实测数字格高度：1440px 107→83px、1024px 98→76px、390/320px 151→122px；无横向溢出，最长数字「8,000 万+」在 320px 仍单行
+- **修正（同日）**：桌面端那组 `.kpi + .kpi{padding-left:16px}` 原先没包在 `@media (min-width:721px)` 里，特异性压过手机端 2×2 布局的 `.kpi + .kpi{padding-left:0}`，导致第二行第一格多出 16px 左内边距、两行左边缘对不齐（第一格贴着边界、第三格缩进去）。现 PC/平板规则统一包进 `min-width:721px`，手机端显式写 `.kpi:nth-child(even){padding-left:12px}`，奇数列 0、偶数列 12px
