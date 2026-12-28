@@ -789,6 +789,55 @@ body.lb-open{overflow:hidden}
   .kpi b{font-size:17px}
   .kpi span{font-size:11px;margin-top:3px}
 }
+
+/* ===== v0.6.6n1 · 视觉错位修复 + 布局优化（实验版 · 整块删除即可回滚） ===== */
+
+/* ① PC 首屏：SCROLL 提示原为 left:50% 绝对定位，1440 下正好压在第 4 个数据「订单融资出额度」上。
+      改为贴 hero 右侧、与内容区右边缘对齐，不再与数据行冲突。 */
+@media (min-width: 981px){
+  .scroll-cue{left:auto;right:clamp(20px,4vw,40px);transform:none;align-items:flex-end}
+  .scroll-cue span{height:36px}
+}
+
+/* ② 手机 / 平板：项目卡水印数字原挂在卡片右上角（top:-40px），正好压在「产品经理 / 独立负责 / 日期」标签上，
+      820 平板还与项目标题横向重叠。改为沉到卡片右下角并降低浓度，完全避开文字。 */
+@media (max-width: 980px){
+  .panel-ghost{top:auto;bottom:-14px;right:10px;font-size:clamp(84px,13vw,112px);color:rgba(244,240,233,.035)}
+}
+@media (max-width: 480px){
+  .panel-ghost{bottom:-10px;right:6px;font-size:76px}
+}
+
+/* ③ PC 优势卡：序号「/ 01」原单独占一行 + 一条横线，与手机端不一致。
+      统一为序号与标题同行，四张卡各省一行高度。
+      align-content:flex-start 必须加：grid 行等高时，flex 默认 align-content:stretch 会把卡内多余空间摊到各行之间，
+      导致内容少的卡「标题→正文」间距被拉到 47px（正常 14px）。 */
+@media (min-width: 721px){
+  .card{display:flex;flex-wrap:wrap;align-items:baseline;align-content:flex-start;column-gap:14px}
+  .card-top{flex:0 0 auto}
+  .card-top::after{display:none}
+  .card h3{flex:1 1 0;min-width:0;margin:0 0 14px}
+  .card p,.card .tags{flex:1 0 100%}
+}
+@media (max-width: 720px){
+  .card{align-content:flex-start}
+}
+
+/* ④ 平板（561–980）：「订单履约中台」浮标原飘在个人卡片右侧空白里，改为贴卡片右上角；
+      导航同时出现「下载简历」+「菜单」略挤，平板只留菜单（简历入口在菜单内）。 */
+@media (min-width: 561px) and (max-width: 980px){
+  .hero-side{max-width:480px}
+  .chip-a{right:auto;left:calc(100% - 132px);top:-14px}
+  .nav-cta{display:none}
+}
+
+/* ⑤ 联系区：PC 卡片区原 max-width:800px，右侧 340px 全空；放宽到 980px，与标题区宽度更匹配。 */
+@media (min-width: 981px){
+  .contact-grid{max-width:980px}
+}
+
+/* ⑥ 超窄屏：「AI Coding」被拆成两行，橙色高亮背景跨行断开。 */
+.hero-lead em{white-space:nowrap}
 </style>
 </head>
 <body>
