@@ -842,6 +842,10 @@ body.lb-open{overflow:hidden}
 /* ⑦ 首屏 eyebrow 文案加长后，320 下「交易/履约」会在词中间断开（履 / 约）。keep-all 后只在空格/斜杠处换行。 */
 .eyebrow{word-break:keep-all}
 .eyebrow .eb-dir{white-space:nowrap}
+
+/* ⑧ 项目卡「项目实景」按钮（仅处方流转 / 健康商城两张卡）高度收一档：44 → 36px，左右内边距与字号同步收 */
+.btn-live{height:36px;padding:0 16px;gap:7px;font-size:13px}
+.btn-live svg{width:14px;height:14px}
 </style>
 </head>
 <body>
@@ -1165,7 +1169,7 @@ body.lb-open{overflow:hidden}
                 <p>独立负责整个项目：参与业务方向与决策链路的制定，主导从 0 到 1 搭建处方流转业务体系，完成前期方案设计、跨方协同推进与落地验收，让处方外配顺畅流转到院外药店。</p>
               </div>
             </div>
-            <div class="p-foot"><span class="tag">处方流转</span><span class="tag">支付链路</span><span class="tag">履约规则引擎</span><span class="tag">新零售O2O</span></div>
+            <div class="p-foot"><span class="tag">处方流转</span><span class="tag">支付链路</span><span class="tag">履约规则引擎</span><span class="tag">医药电商</span></div>
             <div class="p-live">
               <button class="btn-live" type="button" data-work-open="rx" aria-haspopup="dialog" aria-controls="workModal">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.6" y="2.6" width="10.8" height="18.8" rx="2.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.3 18.1h3.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M9.2 6.6h5.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>

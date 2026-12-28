@@ -119,3 +119,4 @@ python -m http.server 8080
 - 母婴商城卡片底部标签：去掉「物流配送」
 - 首屏 eyebrow 与页脚「交易与履约方向」→「电商/SaaS/交易/履约/中台」
 - 首屏 eyebrow 文案加长后：`word-break:keep-all` + 方向短语 `white-space:nowrap`，320 下只在「产品经理 ·」后换行，不再把「履约」拆开（整段文案包进 `.eb-text`，避免 inline-flex 把文本节点和子 span 拆成多个 flex item）
+- 同日追加：处方流转卡片标签「新零售O2O」→「医药电商」；项目卡「项目实景」按钮（`.btn-live`，仅处方流转与健康商城两张卡使用）高度 44→36px、左右内边距 20→16px、字号 14→13px、图标 15→14px
