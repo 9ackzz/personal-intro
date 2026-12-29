@@ -848,6 +848,16 @@ body.lb-open{overflow:hidden}
 .btn-live{height:36px;padding:0 16px;gap:7px;font-size:13px}
 .btn-live svg{width:14px;height:14px}
 </style>
+<!-- ===== 百度统计（访问埋点 · 整块删除即可回滚；按官方要求放 </head> 前） ===== -->
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?b3107f92b99d42cdb9d04216f6d1672f";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
 </head>
 <body>
 
@@ -2266,14 +2276,5 @@ window.__RESUME_PDF__ = { name: "赵志-产品经理.pdf", b64: "JVBERi0xLjcKJYG
 })();
 </script>
 <!-- ===== 百度统计（访问埋点 · 整块删除即可回滚） ===== -->
-<script>
-var _hmt = _hmt || [];
-(function() {
-  var hm = document.createElement("script");
-  hm.src = "https://hm.baidu.com/hm.js?b3107f92b99d42cdb9d04216f6d1672f";
-  var s = document.getElementsByTagName("script")[0];
-  s.parentNode.insertBefore(hm, s);
-})();
-</script>
 </body>
 </html>
