@@ -120,3 +120,8 @@ python -m http.server 8080
 - 首屏 eyebrow 与页脚「交易与履约方向」→「电商/SaaS/交易/履约/中台」
 - 首屏 eyebrow 文案加长后：`word-break:keep-all` + 方向短语 `white-space:nowrap`，320 下只在「产品经理 ·」后换行，不再把「履约」拆开（整段文案包进 `.eb-text`，避免 inline-flex 把文本节点和子 span 拆成多个 flex item）
 - 同日追加：处方流转卡片标签「新零售O2O」→「医药电商」；项目卡「项目实景」按钮（`.btn-live`，仅处方流转与健康商城两张卡使用）高度 44→36px、左右内边距 20→16px、字号 14→13px、图标 15→14px
+
+### 2026-12-29 · ICP 备案通过：页脚备案号 + 分享域名切到 9ackzz.cn（版本号不变）
+- 页脚新增 ICP 备案号「辽ICP备2026033404号」（链 https://beian.miit.gov.cn/），并预留 `#gonganSlot` 公安备案号占位；右侧文案收进 `.footer-meta` 组，避免三项被 space-between 拉开
+- canonical / og:url / og:image / twitter:image / image_src 中 `https://9ackzz.github.io/personal-intro/` 全部换成 `https://9ackzz.cn/`
+- 待办：EdgeOne 大陆区项目绑自定义域名 `9ackzz.cn` → DNSPod CNAME → 等 HTTPS 证书 → 公安备案后填 `#gonganSlot`
