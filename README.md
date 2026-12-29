@@ -125,3 +125,8 @@ python -m http.server 8080
 - 页脚新增 ICP 备案号「辽ICP备2026033404号」（链 https://beian.miit.gov.cn/），并预留 `#gonganSlot` 公安备案号占位；右侧文案收进 `.footer-meta` 组，避免三项被 space-between 拉开
 - canonical / og:url / og:image / twitter:image / image_src 中 `https://9ackzz.github.io/personal-intro/` 全部换成 `https://9ackzz.cn/`
 - 待办：EdgeOne 大陆区项目绑自定义域名 `9ackzz.cn` → DNSPod CNAME → 等 HTTPS 证书 → 公安备案后填 `#gonganSlot`
+
+### 2026-12-29 · 接入百度统计（版本号不变）
+
+- 在 `</body>` 前插入百度统计脚本（注释块「百度统计（访问埋点 · 整块删除即可回滚）」），siteId `b3107f92b99d42cdb9d04216f6d1672f`，对应 9ackzz.cn
+- 脚本为原始百度统计异步加载写法（动态创建 script，不阻塞首屏）；无布局改动
